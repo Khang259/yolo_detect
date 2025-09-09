@@ -1,0 +1,6 @@
+# configs/data.yaml
+train: D:\Project\ai_training_project\data\train  # Đường dẫn đến thư mục ảnh train
+val: D:\Project\ai_training_project\data\val  # Đường dẫn đến thư mục ảnh val
+test: D:\Project\ai_training_project\data\test
+nc: 1  # Số lớp
+names: ['car']  # Tên lớp

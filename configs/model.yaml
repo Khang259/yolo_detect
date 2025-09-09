@@ -1,0 +1,16 @@
+# configs/model.yaml
+nc: 1  # Số lớp (number of classes)
+depth_multiple: 1.0  # Hệ số mở rộng độ sâu mô hình
+width_multiple: 1.0  # Hệ số mở rộng chiều rộng mô hình
+
+backbone:
+  # ResNet backbone
+  - [-1, 1, Conv, [64, 7, 2]]  # Conv layer: 64 filters, kernel 7, stride 2
+  - [-1, 1, MaxPool, [3, 2]]  # MaxPool: kernel 3, stride 2
+  - [-1, 3, ResBlock, [64]]  # 3 tầng ResBlock với 64 filters
+  - [-1, 4, ResBlock, [128]]  # 4 tầng ResBlock với 128 filters
+
+head:
+  # YOLO head
+  - [-1, 1, Conv, [256, 3, 1]]  # Conv layer
+  - [-1, 1, YOLOHead, [nc * (5 + nc)]]  # YOLO output: (x, y, w, h, conf) + nc lớp

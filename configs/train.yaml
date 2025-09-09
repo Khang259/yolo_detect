@@ -1,0 +1,7 @@
+# configs/train.yaml
+lr: 0.001  # Learning rate
+batch_size: 4  # Kích thước batch
+epochs: 1  # Số epoch
+optimizer: Adam  # Bộ tối ưu
+weight_decay: 0.0005  # Hệ số điều chuẩn
+img_size: 416  # Kích thước ảnh đầu vào (416x416)
